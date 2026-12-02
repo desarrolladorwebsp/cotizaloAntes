@@ -1,15 +1,15 @@
 export const heroConfig = {
   title: {
-    prefix: "Compara antes de",
-    highlight: "decidir.",
+    prefix: "Compara Isapres",
+    highlight: "antes de decidir.",
   },
   cta: {
     label: "Cotizar Isapres",
   },
   video: {
-    src: "https://media.cotizaloantes.cl/videos/vidal-01.mp4",
-    posterMobile: "/images/hero-poster-vertical.png",
-    posterDesktop: "/images/hero-poster-horizontal.jpg",
+    src: process.env.NEXT_PUBLIC_HERO_VIDEO_URL?.trim(),
+    posterMobile: "/images/cotizalo-poster-vertical.webp",
+    posterDesktop: "/images/cotizalo-poster-horizontal.webp",
     ariaLabel: "Video promocional de Cotízalo Antes",
   },
 } as const;

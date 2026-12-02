@@ -2,24 +2,24 @@
 
 import { Play } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
-import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 
 import { MobileVideoModal } from "@/components/ui/mobile-video-modal";
+import { ResponsivePoster } from "@/components/ui/responsive-poster";
 import { whyChooseUsConfig } from "@/constants/why-choose-us";
 import { useIsMobile, usePrefersReducedMotion } from "@/hooks/use-media-query";
 import { baseTransition, reducedMotionConfig } from "@/lib/motion/transitions";
 import { cn } from "@/lib/utils";
 
-const { posterMobile, posterDesktop } = whyChooseUsConfig.video;
+const { src: videoSrc, posterMobile, posterDesktop } = whyChooseUsConfig.video;
 
 export function WhyChooseUsVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [videoUnavailable, setVideoUnavailable] = useState(false);
   const [mobileModalOpen, setMobileModalOpen] = useState(false);
   const isMobile = useIsMobile();
   const prefersReducedMotion = usePrefersReducedMotion();
-  const activePoster = isMobile ? posterMobile : posterDesktop;
 
   const handlePlay = useCallback(async () => {
     if (isMobile) {
@@ -63,31 +63,35 @@ export function WhyChooseUsVideo() {
         className={cn(
           "relative w-full overflow-hidden",
           "aspect-video md:aspect-[9/16]",
-          "rounded-3xl bg-[#0a0a0a] shadow-xl ring-1 ring-border/60",
+          "ring-border/60 rounded-3xl bg-[#0a0a0a] shadow-xl ring-1",
         )}
       >
-        <video
-          ref={videoRef}
-          className={cn(
-            "absolute inset-0 hidden h-full w-full object-cover md:block",
-            "transition-opacity duration-500",
-            isPlaying ? "opacity-100" : "opacity-0",
-          )}
-          src={whyChooseUsConfig.video.src}
-          poster={activePoster}
-          playsInline
-          controls={isPlaying}
-          preload="metadata"
-          aria-label={whyChooseUsConfig.video.ariaLabel}
-          onPlay={() => setIsPlaying(true)}
-          onPause={() => {
-            if (videoRef.current?.currentTime === 0) {
+        {videoSrc && !videoUnavailable ? (
+          <video
+            ref={videoRef}
+            className={cn(
+              "absolute inset-0 hidden h-full w-full object-cover md:block",
+              "transition-opacity duration-500",
+              isPlaying ? "opacity-100" : "opacity-0",
+            )}
+            src={videoSrc}
+            playsInline
+            controls={isPlaying}
+            preload="none"
+            aria-label={whyChooseUsConfig.video.ariaLabel}
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => {
+              if (videoRef.current?.currentTime === 0) {
+                setIsPlaying(false);
+              }
+            }}
+            onEnded={() => setIsPlaying(false)}
+            onError={() => {
               setIsPlaying(false);
-            }
-          }}
-          onEnded={() => setIsPlaying(false)}
-          onError={() => setIsPlaying(false)}
-        />
+              setVideoUnavailable(true);
+            }}
+          />
+        ) : null}
 
         <AnimatePresence>
           {!isPlaying ? (
@@ -99,59 +103,48 @@ export function WhyChooseUsVideo() {
               exit={{ opacity: 0 }}
               transition={motionTransition}
             >
-              <Image
-                src={posterMobile}
-                alt=""
-                fill
-                className="object-cover md:hidden"
-                sizes="(max-width: 768px) 100vw, 360px"
-                aria-hidden
-              />
-              <Image
-                src={posterDesktop}
-                alt=""
-                fill
-                className="hidden object-cover md:block"
-                sizes="360px"
-                aria-hidden
-              />
+              <ResponsivePoster mobile={posterMobile} desktop={posterDesktop} />
 
               <div
                 className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20"
                 aria-hidden
               />
 
-              <div className="absolute inset-0 flex items-center justify-center">
-                <m.button
-                  type="button"
-                  onClick={() => void handlePlay()}
-                  aria-label="Reproducir video"
-                  className={cn(
-                    "flex h-14 w-14 items-center justify-center rounded-full sm:h-16 sm:w-16",
-                    "bg-white/15 text-white backdrop-blur-md",
-                    "ring-1 ring-white/30 shadow-lg",
-                    "transition-colors hover:bg-white/25",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black/60",
-                  )}
-                  whileHover={prefersReducedMotion ? undefined : { scale: 1.06 }}
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
-                  transition={baseTransition("fast")}
-                >
-                  <Play className="h-6 w-6 fill-white pl-0.5 sm:h-7 sm:w-7" aria-hidden />
-                </m.button>
-              </div>
+              {videoSrc && !videoUnavailable ? (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <m.button
+                    type="button"
+                    onClick={() => void handlePlay()}
+                    aria-label="Reproducir video"
+                    className={cn(
+                      "flex h-14 w-14 items-center justify-center rounded-full sm:h-16 sm:w-16",
+                      "bg-white/15 text-white backdrop-blur-md",
+                      "shadow-lg ring-1 ring-white/30",
+                      "transition-colors hover:bg-white/25",
+                      "focus-visible:ring-primary focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-black/60 focus-visible:outline-none",
+                    )}
+                    whileHover={prefersReducedMotion ? undefined : { scale: 1.06 }}
+                    whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+                    transition={baseTransition("fast")}
+                  >
+                    <Play className="h-6 w-6 fill-white pl-0.5 sm:h-7 sm:w-7" aria-hidden />
+                  </m.button>
+                </div>
+              ) : null}
             </m.div>
           ) : null}
         </AnimatePresence>
       </div>
 
-      <MobileVideoModal
-        open={mobileModalOpen}
-        onOpenChange={setMobileModalOpen}
-        src={whyChooseUsConfig.video.src}
-        poster={posterMobile}
-        ariaLabel={whyChooseUsConfig.video.ariaLabel}
-      />
+      {videoSrc && !videoUnavailable ? (
+        <MobileVideoModal
+          open={mobileModalOpen}
+          onOpenChange={setMobileModalOpen}
+          src={videoSrc}
+          poster={posterMobile}
+          ariaLabel={whyChooseUsConfig.video.ariaLabel}
+        />
+      ) : null}
     </div>
   );
 }

@@ -37,7 +37,9 @@ export function CotizadorEmbedSection({ asPage = false }: CotizadorEmbedSectionP
         <header className="mb-5 space-y-2 text-center lg:mb-6 lg:text-left">
           <p className={cotizadorUi.sectionEyebrow}>{eyebrow}</p>
           <Heading id="cotizador-embed-title" className={cotizadorUi.sectionTitle}>
-            {title.prefix} {title.highlight}
+            {asPage
+              ? "Cotizador de Isapres y planes de salud"
+              : `${title.prefix} ${title.highlight}`}
           </Heading>
           <p className="mx-auto max-w-2xl text-sm text-[var(--cot-muted)] lg:mx-0">
             Compara planes según tu región, edad e ingreso. Al cotizar o ver todos los planes,

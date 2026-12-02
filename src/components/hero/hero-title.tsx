@@ -32,7 +32,7 @@ export function HeroTitle({ className }: HeroTitleProps) {
         )}
       >
         <span className="text-white">{prefix}</span>
-        <br className="md:hidden" aria-hidden />
+        <br className="md:hidden" aria-hidden />{" "}
         <span className="hero-title-highlight md:mt-1.5 md:text-[1.04em]">{highlight}</span>
       </h1>
     </m.div>

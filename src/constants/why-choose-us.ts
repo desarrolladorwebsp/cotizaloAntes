@@ -5,17 +5,16 @@ export const whyChooseUsConfig = {
   },
   subtitle: "En Cotízalo Antes simplificamos lo complejo.",
   video: {
-    src: "https://media.cotizaloantes.cl/videos/felipe-vidal-02.mp4",
-    posterMobile: "/images/why-choose-us-horizontal.png",
-    posterDesktop: "/images/why-choose-us-vertical.png",
+    src: process.env.NEXT_PUBLIC_PRESENTATION_VIDEO_URL?.trim(),
+    posterMobile: "/images/cotizalo-poster-horizontal.webp",
+    posterDesktop: "/images/cotizalo-poster-vertical.webp",
     ariaLabel: "Video de presentación de Cotízalo Antes",
   },
   benefits: [
     {
       number: "01",
       title: "Comparar Fácilmente",
-      description:
-        "Obtén múltiples alternativas en un solo lugar y toma mejores decisiones.",
+      description: "Obtén múltiples alternativas en un solo lugar y toma mejores decisiones.",
     },
     {
       number: "02",

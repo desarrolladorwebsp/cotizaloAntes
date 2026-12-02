@@ -1,18 +1,17 @@
 export const siteConfig = {
   name: "Cotízalo Antes",
-  tagline: "Compara Isapres, AFP y Seguros en Chile",
+  tagline: "Comparador de Isapres en Chile",
   description:
-    "Cotízalo Antes es el comparador y cotizador líder de Isapres, AFP y seguros en Chile. Compara planes de salud, cotiza online gratis y elige la mejor opción para ti y tu familia.",
+    "Compara planes de Isapre en Chile y continúa tu cotización en línea con Cotízalo Antes.",
   url: "https://cotizaloantes.cl",
-  cotizadorBaseUrl:
-    process.env.NEXT_PUBLIC_COTIZADOR_URL ?? "https://cotizador.cotizaloantes.cl",
+  cotizadorBaseUrl: process.env.NEXT_PUBLIC_COTIZADOR_URL ?? "https://cotizador.cotizaloantes.cl",
   /** @deprecated Usar buildGenericCotizadorUrl() o buildCotizadorUrl() */
   cotizadorIsapresUrl:
     process.env.NEXT_PUBLIC_COTIZADOR_URL ?? "https://cotizador.cotizaloantes.cl",
   ogImage: "/opengraph-image",
   logo: {
     src: "/images/logo-cotizalo-antes.png",
-    alt: "Cotízalo Antes — Comparador de Isapres, AFP y Seguros en Chile",
+    alt: "Cotízalo Antes",
     width: 320,
     height: 80,
   },
@@ -41,21 +40,4 @@ export const siteConfig = {
       },
     },
   },
-  keywords: [
-    "cotizador isapre",
-    "comparador isapre chile",
-    "comparar isapres",
-    "planes de salud chile",
-    "cotizador afp",
-    "comparador afp chile",
-    "cotizador seguros chile",
-    "isapre colmena",
-    "isapre banmédica",
-    "isapre consalud",
-    "cotizar plan de salud",
-    "mejor isapre chile",
-    "comparabien isapre",
-    "plan de salud chile",
-    "cotizalo antes",
-  ],
 } as const;

@@ -5,7 +5,6 @@ import { DM_Serif_Display, Inter } from "next/font/google";
 
 import { AppShell } from "@/components/layout/app-shell";
 import { Providers } from "@/components/providers";
-import { GlobalJsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/constants/site";
 
 const inter = Inter({
@@ -28,7 +27,6 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: [...siteConfig.keywords],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -38,50 +36,6 @@ export const metadata: Metadata = {
     email: false,
     address: false,
     telephone: false,
-  },
-  openGraph: {
-    type: "website",
-    locale: siteConfig.language,
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    title: siteConfig.tagline,
-    description: siteConfig.description,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name} — Comparador de Isapres en Chile`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.tagline,
-    description: siteConfig.description,
-    images: ["/twitter-image"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  alternates: {
-    canonical: siteConfig.url,
-    languages: {
-      "es-CL": siteConfig.url,
-    },
-  },
-  other: {
-    "geo.region": "CL",
-    "geo.placename": "Chile",
-    "content-language": "es-CL",
   },
 };
 
@@ -103,8 +57,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es-CL" className={`${inter.variable} ${dmSerif.variable}`} suppressHydrationWarning>
-      <body className="bg-background font-sans text-foreground antialiased">
-        <GlobalJsonLd />
+      <body className="bg-background text-foreground font-sans antialiased">
         <Providers>
           <AppShell>{children}</AppShell>
         </Providers>
