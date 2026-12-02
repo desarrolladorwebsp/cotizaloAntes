@@ -8,7 +8,7 @@ export const siteConfig = {
   /** @deprecated Usar buildGenericCotizadorUrl() o buildCotizadorUrl() */
   cotizadorIsapresUrl:
     process.env.NEXT_PUBLIC_COTIZADOR_URL ?? "https://cotizador.cotizaloantes.cl",
-  ogImage: "/opengraph-image",
+  ogImage: "/opengraph-image?v=2",
   logo: {
     src: "/images/logo-cotizalo-antes.png",
     alt: "Cotízalo Antes",

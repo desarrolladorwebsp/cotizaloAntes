@@ -1,108 +1,13 @@
-import { ImageResponse } from "next/og";
+import { createSocialImage, socialImageSize } from "@/components/seo/social-image";
 
-import { siteConfig } from "@/constants/site";
-
-export const runtime = "edge";
-export const alt = `${siteConfig.name} — Comparador de Isapres en Chile`;
-export const size = { width: 1200, height: 630 };
+export const alt = "Cotízalo Antes · Comparador de Isapres";
+export const size = socialImageSize;
 export const contentType = "image/png";
 
-export default function OgImage() {
-  return new ImageResponse(
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        background: "linear-gradient(135deg, #111214 0%, #1a1a1a 45%, #2a1508 100%)",
-        padding: "64px 72px",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "16px",
-        }}
-      >
-        <div
-          style={{
-            width: "56px",
-            height: "56px",
-            borderRadius: "14px",
-            background: "#f58220",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "28px",
-            fontWeight: 800,
-            color: "white",
-          }}
-        >
-          C
-        </div>
-        <span
-          style={{
-            fontSize: "32px",
-            fontWeight: 800,
-            color: "white",
-            letterSpacing: "-0.02em",
-          }}
-        >
-          {siteConfig.name}
-        </span>
-      </div>
-
-      <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "900px" }}>
-        <p
-          style={{
-            fontSize: "64px",
-            fontWeight: 800,
-            color: "white",
-            lineHeight: 1.08,
-            letterSpacing: "-0.03em",
-            margin: 0,
-          }}
-        >
-          Compara planes de Isapre
-        </p>
-        <p
-          style={{
-            fontSize: "32px",
-            fontWeight: 700,
-            color: "#f58220",
-            lineHeight: 1.2,
-            margin: 0,
-          }}
-        >
-          Cotiza tu plan de salud en Chile
-        </p>
-      </div>
-
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <p style={{ fontSize: "22px", color: "rgba(255,255,255,0.65)", margin: 0 }}>
-          Precio · Cobertura · Red de atención
-        </p>
-        <p
-          style={{
-            fontSize: "20px",
-            fontWeight: 700,
-            color: "rgba(255,255,255,0.45)",
-            margin: 0,
-          }}
-        >
-          cotizaloantes.cl
-        </p>
-      </div>
-    </div>,
-    size,
-  );
+export default function OpenGraphImage() {
+  return createSocialImage({
+    title: "Compara planes de Isapre",
+    subtitle: "Cotiza tu plan de salud en Chile",
+    topics: "Precio · Cobertura · Red de atención",
+  });
 }

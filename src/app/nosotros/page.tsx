@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { PageJsonLd } from "@/components/seo/json-ld";
+import { PageBreadcrumbs } from "@/components/seo/page-breadcrumbs";
 import { PageContainer } from "@/components/visual";
 import { createPageMetadata } from "@/constants/seo";
 import { siteConfig } from "@/constants/site";
@@ -12,6 +13,7 @@ export default function NosotrosPage() {
     <>
       <PageJsonLd page="nosotros" />
       <PageContainer className="mx-auto max-w-3xl gap-8 px-5 py-10 sm:px-8 sm:py-16">
+        <PageBreadcrumbs page="nosotros" />
         <header className="space-y-4">
           <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">Sobre Cotízalo Antes</h1>
           <p className="text-muted-foreground text-base leading-relaxed sm:text-lg">

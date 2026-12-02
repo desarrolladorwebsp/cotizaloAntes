@@ -2,8 +2,9 @@ import Link from "next/link";
 
 import { CotizadorEmbedSection } from "@/components/cotizador";
 import { PageJsonLd } from "@/components/seo/json-ld";
+import { PageBreadcrumbs } from "@/components/seo/page-breadcrumbs";
 import { Container } from "@/components/ui/container";
-import { createPageMetadata } from "@/constants/seo";
+import { createPageMetadata, pageSeo } from "@/constants/seo";
 
 export const metadata = createPageMetadata({ page: "cotizador" });
 
@@ -29,12 +30,15 @@ export default function CotizadorPage() {
   return (
     <>
       <PageJsonLd page="cotizador" />
+      <Container size="2xl" className="pt-5">
+        <PageBreadcrumbs page="cotizador" />
+      </Container>
       <CotizadorEmbedSection asPage />
 
       <Container size="xl" className="space-y-8 py-12 sm:py-16">
         <section className="space-y-4" aria-labelledby="como-comparar">
           <h2 id="como-comparar" className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Cómo comparar planes de Isapre
+            Qué revisar al cotizar un plan de Isapre
           </h2>
           <p className="text-muted-foreground max-w-2xl">
             Usa los mismos datos en cada cotización y revisa estas tres condiciones en la
@@ -48,12 +52,17 @@ export default function CotizadorPage() {
               </li>
             ))}
           </ul>
-          <Link
-            className="inline-block font-semibold underline underline-offset-4"
-            href="/nosotros"
-          >
-            Conoce cómo funciona Cotízalo Antes
-          </Link>
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
+            <Link
+              className="font-semibold underline underline-offset-4"
+              href={pageSeo.guiaIsapres.path}
+            >
+              Leer la guía completa para comparar planes de Isapre
+            </Link>
+            <Link className="underline underline-offset-4" href={pageSeo.nosotros.path}>
+              Conoce cómo funciona Cotízalo Antes
+            </Link>
+          </div>
         </section>
       </Container>
     </>
