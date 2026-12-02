@@ -32,7 +32,7 @@ export const pageSeo = {
     description:
       "Guía para comparar el precio mensual, las coberturas, los topes y la red de prestadores de un plan de Isapre antes de contratar.",
     indexable: true,
-    publishedAt: "2026-12-02",
+    publishedAt: "2026-12-02T17:56:33-03:00",
     socialImage: "/guias/comparar-planes-de-isapre/opengraph-image",
   },
   cotizadorAfp: {

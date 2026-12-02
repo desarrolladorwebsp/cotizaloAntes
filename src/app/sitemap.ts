@@ -8,6 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((page) => page.indexable)
     .map((page) => ({
       url: new URL(page.path, siteConfig.url).href,
-      ...("publishedAt" in page ? { lastModified: page.publishedAt } : {}),
+      ...("publishedAt" in page ? { lastModified: page.publishedAt.slice(0, 10) } : {}),
     }));
 }
