@@ -1,4 +1,5 @@
-const PROD_COTIZADOR_BASE_URL = "https://cotizadorpremium.cl";
+const PROD_COTIZADOR_BASE_URL = "https://isaprespremium.cl";
+const RETIRED_COTIZADOR_URL = /^https?:\/\/cotizador\.cotizaloantes\.cl(?=[:/]|$)/i;
 
 export const COTIZADOR_WIDGET_AGENT_KEY =
   process.env.NEXT_PUBLIC_COTIZADOR_AGENT_KEY?.trim() || "cotizaloantes";
@@ -45,25 +46,22 @@ export function resolveCotizadorWidgetMinHeight(options: {
   return Math.max(floor, Math.round(viewportHeight * 0.92));
 }
 
-function readConfiguredBaseUrl(): string {
-  const configured =
-    process.env.NEXT_PUBLIC_COTIZADOR_URL?.trim() || PROD_COTIZADOR_BASE_URL;
+/** Base URL del cotizador embebido y sus enlaces al cotizador completo. */
+export function resolveCotizadorWidgetBaseUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_COTIZADOR_URL?.trim();
+  if (!configured || RETIRED_COTIZADOR_URL.test(configured)) {
+    return PROD_COTIZADOR_BASE_URL;
+  }
   return configured.replace(/\/+$/, "");
 }
 
 export function resolveCotizadorWidgetRouting(
   baseUrl: string,
 ): "premium" | "legacy" {
+  if (baseUrl === PROD_COTIZADOR_BASE_URL) return "premium";
+
   const mode = process.env.NEXT_PUBLIC_COTIZADOR_ROUTING?.trim().toLowerCase();
   if (mode === "legacy") return "legacy";
   if (mode === "premium") return "premium";
-  return baseUrl.toLowerCase().includes("cotizador.cotizaloantes")
-    ? "legacy"
-    : "premium";
-}
-
-/** Base URL del cotizador embebido (iframe + redirecciones del widget). */
-export function resolveCotizadorWidgetBaseUrl(): string {
-  const configured = readConfiguredBaseUrl();
-  return configured;
+  return RETIRED_COTIZADOR_URL.test(baseUrl) ? "legacy" : "premium";
 }
